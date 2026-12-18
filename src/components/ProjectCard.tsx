@@ -1,4 +1,6 @@
+import { ExternalLink } from 'lucide-react'
 import type { ProjectItem } from '../types/portfolio'
+import { isSafeHttpUrl } from '../lib/url'
 
 function ProjectVisual({ visual }: { visual: ProjectItem['visual'] }) {
   if (visual === 'travel') {
@@ -22,6 +24,20 @@ function ProjectVisual({ visual }: { visual: ProjectItem['visual'] }) {
           <rect x="48" y="46" width="150" height="92" rx="14" fill="rgb(255 255 255 / 0.04)" stroke="#8eb4ff" />
           <rect x="92" y="78" width="150" height="92" rx="14" fill="#10161f" stroke="rgb(255 255 255 / 0.28)" />
           <path d="M118 124 H 214 M166 100 V 148" stroke="#8eb4ff" strokeWidth="2" />
+        </svg>
+        <p className="absolute bottom-3 left-4 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">Illustration</p>
+      </div>
+    )
+  }
+
+  if (visual === 'profile') {
+    return (
+      <div className="relative h-40 overflow-hidden border-b border-white/10 bg-[#0d1428] md:h-auto md:border-r md:border-b-0">
+        <svg viewBox="0 0 320 220" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="92" y="42" width="136" height="136" rx="16" fill="rgb(255 255 255 / 0.04)" stroke="#8eb4ff" />
+          <circle cx="160" cy="84" r="20" fill="none" stroke="#8eb4ff" strokeWidth="2" />
+          <path d="M128 136 C 132 116, 188 116, 192 136" fill="none" stroke="#8eb4ff" strokeWidth="2" />
+          <path d="M122 156 H 198" stroke="rgb(255 255 255 / 0.28)" strokeWidth="2" />
         </svg>
         <p className="absolute bottom-3 left-4 text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">Illustration</p>
       </div>
@@ -59,27 +75,35 @@ function ProjectVisual({ visual }: { visual: ProjectItem['visual'] }) {
             strokeLinejoin="round"
           />
         </svg>
-        <p className="font-display mt-3 text-[15px] leading-none font-semibold tracking-[-0.03em] text-ink">Taskboard</p>
-        <p className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">Issue tracking</p>
+        <p className="font-display mt-3 text-[15px] leading-none font-semibold tracking-[-0.03em] text-ink">Cleao AI</p>
+        <p className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">AI project management</p>
       </div>
     </div>
   )
 }
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
+  const liveUrl = project.liveUrl && isSafeHttpUrl(project.liveUrl) ? project.liveUrl : null
+
   return (
     <article className="surface magic-hover md:grid md:grid-cols-[220px_minmax(0,1fr)]">
       <ProjectVisual visual={project.visual} />
       <div className="min-w-0 p-6 sm:p-8">
-        <h3 className="text-xl font-semibold text-balance sm:text-2xl">{project.title}</h3>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 className="text-xl font-semibold text-balance sm:text-2xl">{project.title}</h3>
+          {project.dates ? <p className="shrink-0 text-sm font-medium text-muted">{project.dates}</p> : null}
+        </div>
+        {project.subtitle ? <p className="mt-1 text-sm font-medium text-accent">{project.subtitle}</p> : null}
         <p className="mt-3 text-sm leading-relaxed text-pretty text-muted sm:text-base">{project.description}</p>
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.technologies.map((technology) => (
-            <li key={technology} className="tag">
-              {technology}
-            </li>
-          ))}
-        </ul>
+        {project.technologies.length > 0 ? (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+            {project.technologies.map((technology) => (
+              <li key={technology} className="tag">
+                {technology}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <ul className="mt-5 space-y-2.5">
           {project.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-muted">
@@ -88,9 +112,23 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-          Professional case study · no public demo
-        </p>
+        {liveUrl ? (
+          <p className="mt-5 text-sm font-semibold">
+            <a
+              className="inline-flex items-center gap-1.5 break-all text-accent transition-colors hover:text-ink"
+              href={liveUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span>Live: {project.liveLabel ?? liveUrl}</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </p>
+        ) : (
+          <p className="mt-5 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+            Professional case study · no public demo
+          </p>
+        )}
       </div>
     </article>
   )

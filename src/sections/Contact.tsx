@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { ContactForm } from '../components/ContactForm'
-import { LinkedInLink } from '../components/Links'
+import { GithubLink, LinkedInLink } from '../components/Links'
 import { Section } from '../components/Section'
 import { SectionHeading } from '../components/SectionHeading'
 import { profile } from '../data/portfolio'
@@ -42,6 +42,9 @@ export function Contact() {
             </li>
             <li className="pt-1">
               <LinkedInLink />
+            </li>
+            <li>
+              <GithubLink />
             </li>
           </ul>
         </address>

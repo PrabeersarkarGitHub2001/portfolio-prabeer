@@ -22,7 +22,7 @@ There is no Node server, database, or authentication. Do not add an EmailJS priv
 ```text
 public/
   favicon.svg
-  resume.pdf                 ← you add this file; it is not generated
+  resume.pdf                 ← current resume PDF (PrabeerSarkar_Resume_2026.pdf)
 src/
   components/
     Background.tsx
@@ -104,25 +104,23 @@ Restart `npm run dev` after you change `.env`. Vite reads environment variables 
 
 ## Resume
 
-Copy your real PDF to:
+The current resume PDF is included at:
 
 ```text
 public/resume.pdf
 ```
 
-The navbar and hero buttons use `/resume.pdf` and suggest the download name `Prabeer-Sarkar-Resume.pdf`. This repository does not include a generated resume. Until the file is there, the link is correct and the file itself is missing.
+The navbar and hero buttons download it as `Prabeer-Sarkar-Resume.pdf`. Update `public/resume.pdf` whenever the resume changes.
 
 ## GitHub link
 
-Open `src/data/portfolio.ts` and set `configuredGithubUrl` to your real profile, for example `https://github.com/your-username`.
-
-While that string is empty, the site shows **GitHub · URL pending** and does not link anywhere. Do not put a placeholder URL such as `https://github.com/username`.
+`configuredGithubUrl` in `src/data/portfolio.ts` is set to `https://github.com/PrabeersarkarGitHub2001`, so the hero, contact section, and footer link to the real GitHub profile.
 
 ## Content
 
 Public copy, skills, roles, and projects live in `src/data/portfolio.ts`. Change them there instead of editing each section.
 
-Illustrations on the project cards are abstract SVG drawings, not product screenshots. The projects are professional case studies and do not have public demo or repository links.
+Illustrations on the project cards are abstract SVG drawings, not product screenshots. Projects with public builds link to their live URL; proprietary work is marked as a case study without a public demo.
 
 ## EmailJS
 
@@ -265,9 +263,6 @@ After the site has a public URL, you can add `og:url` in `index.html`. It is omi
 
 ## Still needed from you
 
-- Your GitHub profile URL, in `src/data/portfolio.ts`
-- Your resume PDF, copied to `public/resume.pdf`
 - EmailJS service ID, template ID, and public key
 - A verified EmailJS service and template whose **To Email** is `prabeersarkar098@gmail.com` and whose **Reply To** is `{{reply_to}}`
-- The production domain, so you can allow it in EmailJS and optionally set `og:url`
 - Optional reCAPTCHA keys if you enable that feature in EmailJS

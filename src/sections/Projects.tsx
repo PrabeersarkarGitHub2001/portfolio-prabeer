@@ -11,7 +11,7 @@ export function Projects() {
         eyebrow="Projects"
         title="Featured projects"
         titleId="projects-title"
-        description="Case studies from professional work. These products are not public, so this page does not link to live demos or source repositories."
+        description="Selected professional and freelance projects, with live links where available."
       />
       <div className="space-y-6">
         {projects.map((project, index) => (
