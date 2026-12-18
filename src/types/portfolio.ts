@@ -15,7 +15,7 @@ export interface Profile {
 export interface SkillCategory {
   id: string
   title: string
-  icon: 'frontend' | 'backend' | 'database' | 'cloud' | 'tools'
+  icon: 'frontend' | 'backend' | 'database' | 'ai' | 'aiTools' | 'cloud' | 'tools'
   skills: string[]
 }
 
@@ -31,8 +31,12 @@ export interface ExperienceItem {
 export interface ProjectItem {
   id: string
   title: string
+  subtitle?: string
+  dates?: string
   description: string
   technologies: string[]
   highlights: string[]
-  visual: 'travel' | 'health' | 'board'
+  visual: 'travel' | 'health' | 'board' | 'profile'
+  liveUrl?: string
+  liveLabel?: string
 }

@@ -1,10 +1,12 @@
-import { AppWindow, Cloud, Database, Server, Wrench, type LucideIcon } from 'lucide-react'
+import { AppWindow, Bot, Cloud, Database, Server, Sparkles, Wrench, type LucideIcon } from 'lucide-react'
 import type { SkillCategory } from '../types/portfolio'
 
 const icons: Record<SkillCategory['icon'], LucideIcon> = {
   frontend: AppWindow,
   backend: Server,
   database: Database,
+  ai: Sparkles,
+  aiTools: Bot,
   cloud: Cloud,
   tools: Wrench,
 }
